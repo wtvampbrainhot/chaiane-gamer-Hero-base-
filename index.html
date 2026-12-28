@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chaiane Gamer - Dicas de Patente Free Fire</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff4757;
+            --primary-dark: #ff6b81;
+            --dark: #2f3542;
+            --light: #f5f6fa;
+            --gray: #dcdde1;
+            --success: #2ed573;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff6b81 0%, #ff4757 100%);
+            min-height: 100vh;
+            color: #2f3542;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ff4757;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: #2f3542;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #2f3542;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff4757;
+        }
+
+        .btn-contact {
+            background: #ff4757;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-contact:hover {
+            background: #ff6b81;
+            transform: scale(1.05);
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+        }
+
+        .hero-btn {
+            background: #2ed573;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 213, 115, 0.4);
+        }
+
+        /* Dicas */
+        .section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .section.bg-light {
+            background: #f5f6fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #2f3542;
+        }
+
+        .section-title span {
+            color: #ff4757;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            border-top: 4px solid #ff4757;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #ff4757;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .card p {
+            color: #718096;
+            line-height: 1.6;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* Sobre */
+        .sobre-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .sobre-text h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #2f3542;
+        }
+
+        .sobre-text p {
+            color: #718096;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .sobre-img {
+            text-align: center;
+        }
+
+        .avatar-placeholder {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #ff4757, #ff6b81);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(255, 71, 87, 0.4);
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            background: #ffeaa7;
+            border-left: 5px solid #fdcb6e;
+            padding: 20px;
+            margin-top: 40px;
+            border-radius: 0 10px 10px 0;
+            font-size: 0.9rem;
+            color: #d63031;
+        }
+
+        /* Contato */
+        .contato {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contato h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2f3542;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2f3542;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dcdde1;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff4757;
+        }
+
+        .btn-send {
+            background: #ff4757;
+            color: white;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .btn-send:hover {
+            background: #ff6b81;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: white;
+            opacity: 0.9;
+        }
+
+        footer p {
+            margin-bottom: 5px;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .sobre-content {
+                grid-template-columns: 1fr;
+            }
+
+            .avatar-placeholder {
+                width: 250px;
+                height: 250px;
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <a href="#" class="logo">🎮 <span>Chaiane</span> Gamer</a>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#dicas">Dicas de Patente</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+        <a href="#contato" class="btn-contact">Fale comigo</a>
+    </div>
+</header>
+
+<section class="hero" id="inicio">
+    <h1>Suba de patente no Free Fire com a <br><span>Chaiane Gamer</span></h1>
+    <p>Dicas, estratégias e guias para você evoluir no battle royale mais jogado do Brasil. Sem cheats, sem hacks, apenas jogo limpo e muita prática.</p>
+    <a href="#dicas" class="hero-btn">Ver Dicas</a>
+</section>
+
+<section class="section bg-light" id="dicas">
+    <div class="container">
+        <h2 class="section-title"><span>Dicas</span> para subir de patente</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <span class="card-icon">🎯</span>
+                <h3>Sensibilidade da mira</span></h3>
+                <p>Ajuste a sensibilidade que combina com seu dedo. Teste no modo treino até encontrar o equilíbrio entre mira rápida e precisão nos tiros.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🗺️</span>
+                <h3>Conheça o mapa</span></h3>
+                <p>Saiba onde dropar, rotas seguras e zonas de círculo. Conhecer o terreno ajuda a decidir quando rotacionar e quando ficar parado.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🔫</span>
+                <h3>Escolha boas armas</span></h3>
+                <p>Use armas com bom dano e controle de recuo. Mantenha sempre munição suficiente e troque de arma rapidamente em combate próximo.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🎧</span>
+                <h3>Use fone de ouvido</span></h3>
+                <p>Ouvi passos, tiros e veículos dá vantagem enorme. Posicione o inimigo pelo som antes mesmo de vê-lo na tela.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">👥</span>
+                <h3>Jogue em squad</span></h3>
+                <p>Comunique-se com o time. Sinalize inimigos, compartilhe loot e dê cobertura uns aos outros. Time organizado sobe mais rápido.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">⏱️</span>
+                <h3>Pratique todos os dias</span></h3>
+                <p>Não existe atalho mágico. Jogue com consistência, revise seus erros e melhore aos poucos. A prática constante é o segredo da patente alta.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="sobre">
+    <div class="container">
+        <div class="sobre-content">
+            <div class="sobre-text">
+                <h2>Sobre a <span>Chaiane Gamer</span></h2>
+                <p>Olá! Sou a Chaiane, jogadora de Free Fire e criadora de conteúdo focada em ajudar quem quer evoluir no jogo sem usar cheats, hacks ou serviços de boost que podem banir sua conta.</p>
+                <p>Aqui você encontra guias feitos por jogadora para jogadora, sempre com foco em diversão, fair play e evolução real no jogo.</p>
+                <p><strong>Lembre-se:</strong> conta própria é sempre a melhor conta. Não compartilhe login e senha com ninguém.</p>
+            </div>
+            <div class="sobre-img">
+                <div class="avatar-placeholder">CG</div>
+            </div>
+        </div>
+
+        <div class="disclaimer">
+            <strong>Aviso importante:</strong> Este site é um projeto fã e não é oficial da Garena nem da Free Fire. Todas as marcas pertencem aos seus respectivos donos. Não promovemos cheats, hacks, modificações de terceiros ou serviços de boost (compartilhamento de conta), pois essas práticas violam os Termos de Serviço e podem resultar em banimento permanente da conta.
+        </div>
+    </div>
+</section>
+
+<section class="section bg-light" id="contato">
+    <div class="container">
+        <div class="contato">
+            <h2>Fale com a <span>Chaiane Gamer</span></h2>
+            <form id="form-contato">
+                <div class="form-group">
+                    <label for="nome">Seu nome</label>
+                    <input type="text" id="nome" placeholder="Digite seu nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Seu e-mail</label>
+                    <input type="email" id="email" placeholder="seu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="mensagem">Sua mensagem</label>
+                    <textarea id="mensagem" rows="5" placeholder="O que você quer saber sobre Free Fire?" required></textarea>
+                </div>
+                <button type="submit" class="btn-send">Enviar mensagem</button>
+            </form>
+            <p style="margin-top: 15px; font-size: 0.9rem; color: #718096;">Respondo em até 2 dias úteis. Boas partidas!</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Chaiane Gamer - Site fã não oficial de Free Fire</p>
+    <p>Free Fire é uma marca da Garena. Este site não possui vínculo com a Garena.</p>
+</footer>
+
+<script>
+    // Smooth scroll para links internos
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+
+    // Contato simples (apenas alerta, sem backend)
+    document.getElementById('form-contato').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Mensagem enviada com sucesso! (Este é um template estático. Para receber e-mails de verdade, conecte um formulário backend como Formspree ou EmailJS.)');
+        this.reset();
+    });
+</script>
+
+</body>
+</html>
