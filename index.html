@@ -1,467 +1,706 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chaiane Gamer - Dicas de Patente Free Fire</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chaiane Gamer - Dicas de Patente Free Fire</title>
+<style>
+  /* Variáveis fáceis de editar */
+  :root {
+    --cor-whatsapp: "5511999999999"; /* TROQUE AQUI: código do país + DDD + número, sem símbolos */
+    --neon-roxo: #bb86fc;
+    --neon-laranja: #ff914d;
+    --fundo: #0a0a0f;
+    --fundo-card: #14141f;
+    --texto: #e0e0e0;
+    --texto-fraco: #9ca3af;
+    --borda: #333344;
+  }
 
-        :root {
-            --primary: #ff4757;
-            --primary-dark: #ff6b81;
-            --dark: #2f3542;
-            --light: #f5f6fa;
-            --gray: #dcdde1;
-            --success: #2ed573;
-        }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #ff6b81 0%, #ff4757 100%);
-            min-height: 100vh;
-            color: #2f3542;
-        }
+  html {
+    scroll-behavior: smooth;
+  }
 
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
 
-        /* Header */
-        header {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 15px 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
+  /* ===== Mobile First ===== */
+  .container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 16px;
+  }
 
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+  /* ===== Header / Nav ===== */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 10, 15, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--borda);
+  }
 
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: #ff4757;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+  }
 
-        .logo span {
-            color: #2f3542;
-        }
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--neon-roxo);
+    text-decoration: none;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 30px;
-        }
+  .logo span {
+    color: var(--neon-laranja);
+  }
 
-        nav a {
-            text-decoration: none;
-            color: #2f3542;
-            font-weight: 600;
-            transition: color 0.3s;
-        }
+  .menu-btn {
+    background: none;
+    border: none;
+    color: var(--texto);
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 6px;
+  }
 
-        nav a:hover {
-            color: #ff4757;
-        }
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--fundo);
+    border-bottom: 1px solid var(--borda);
+    padding: 20px 16px;
+    gap: 16px;
+  }
 
-        .btn-contact {
-            background: #ff4757;
-            color: white;
-            padding: 8px 20px;
-            border-radius: 20px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: transform 0.2s, background 0.3s;
-        }
+  .nav-links.open {
+    display: flex;
+  }
 
-        .btn-contact:hover {
-            background: #ff6b81;
-            transform: scale(1.05);
-        }
+  .nav-links a {
+    color: var(--texto);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
 
-        /* Hero */
-        .hero {
-            text-align: center;
-            padding: 100px 20px;
-            color: white;
-        }
+  .nav-links a:hover,
+  .nav-links a.ativo {
+    border-bottom-color: var(--neon-roxo);
+    color: var(--neon-roxo);
+  }
 
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
+  /* ===== Hero ===== */
+  .hero {
+    padding: 70px 16px 40px;
+    text-align: center;
+    background: radial-gradient(circle at top center, #1a142d 0%, var(--fundo) 70%);
+  }
 
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin: 0 auto 30px;
-            opacity: 0.95;
-        }
+  .hero h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px rgba(187, 134, 252, 0.4);
+  }
 
-        .hero-btn {
-            background: #2ed573;
-            color: white;
-            padding: 15px 40px;
-            font-size: 1.1rem;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: 700;
-            transition: transform 0.2s, box-shadow 0.2s;
-            text-decoration: none;
-            display: inline-block;
-        }
+  .hero h1 .destaque {
+    color: var(--neon-roxo);
+  }
 
-        .hero-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(46, 213, 115, 0.4);
-        }
+  .hero h1 .destaque-laranja {
+    color: var(--neon-laranja);
+  }
 
-        /* Dicas */
-        .section {
-            padding: 80px 20px;
-            background: white;
-        }
+  .hero p {
+    font-size: 1rem;
+    color: var(--texto-fraco);
+    max-width: 340px;
+    margin: 0 auto 28px;
+  }
 
-        .section.bg-light {
-            background: #f5f6fa;
-        }
+  .btn-hero {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--neon-roxo), var(--neon-laranja));
+    color: #000;
+    padding: 14px 32px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 0 20px rgba(187, 134, 252, 0.5);
+    transition: transform 0.2s, filter 0.2s;
+  }
 
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 50px;
-            color: #2f3542;
-        }
+  .btn-hero:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+  }
 
-        .section-title span {
-            color: #ff4757;
-        }
+  /* ===== Seções gerais ===== */
+  section {
+    padding: 60px 16px;
+  }
 
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
+  .titulo-secao {
+    font-size: 1.6rem;
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--texto);
+  }
 
-        .card {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            transition: transform 0.3s;
-            border-top: 4px solid #ff4757;
-        }
+  .titulo-secao span {
+    color: var(--neon-roxo);
+  }
 
-        .card:hover {
-            transform: translateY(-5px);
-        }
+  /* ===== Sobre ===== */
+  .sobre-card {
+    background: var(--fundo-card);
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    padding: 32px 24px;
+    box-shadow: 0 0 25px rgba(187, 134, 252, 0.08);
+  }
 
-        .card h3 {
-            color: #ff4757;
-            margin-bottom: 15px;
-            font-size: 1.4rem;
-        }
+  .sobre-card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+    color: var(--neon-roxo);
+  }
 
-        .card p {
-            color: #718096;
-            line-height: 1.6;
-        }
+  .sobre-card p {
+    color: var(--texto-fraco);
+    margin-bottom: 16px;
+  }
 
-        .card-icon {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-            display: block;
-        }
+  .sobre-card .destaque {
+    color: var(--neon-laranja);
+    font-weight: 700;
+  }
 
-        /* Sobre */
-        .sobre-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-            align-items: center;
-        }
+  /* ===== Patentes ===== */
+  .patentes-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
 
-        .sobre-text h2 {
-            font-size: 2rem;
-            margin-bottom: 20px;
-            color: #2f3542;
-        }
+  .patente-card {
+    background: var(--fundo-card);
+    border: 1px solid var(--borda);
+    border-left: 5px solid var(--neon-roxo);
+    border-radius: 16px;
+    padding: 24px 20px;
+  }
 
-        .sobre-text p {
-            color: #718096;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
+  .patente-card.destaque {
+    border-left-color: var(--neon-laranja);
+  }
 
-        .sobre-img {
-            text-align: center;
-        }
+  .patente-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
 
-        .avatar-placeholder {
-            width: 300px;
-            height: 300px;
-            background: linear-gradient(135deg, #ff4757, #ff6b81);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 3rem;
-            font-weight: 800;
-            margin: 0 auto;
-            box-shadow: 0 10px 30px rgba(255, 71, 87, 0.4);
-        }
+  .patente-nome {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--texto);
+  }
 
-        /* Disclaimer */
-        .disclaimer {
-            background: #ffeaa7;
-            border-left: 5px solid #fdcb6e;
-            padding: 20px;
-            margin-top: 40px;
-            border-radius: 0 10px 10px 0;
-            font-size: 0.9rem;
-            color: #d63031;
-        }
+  .patente-nome .coroa {
+    color: var(--neon-laranja);
+  }
 
-        /* Contato */
-        .contato {
-            max-width: 600px;
-            margin: 0 auto;
-        }
+  .patente-dica {
+    font-size: 0.95rem;
+    color: var(--texto-fraco);
+    border-top: 1px solid var(--borda);
+    padding-top: 12px;
+  }
 
-        .contato h2 {
-            text-align: center;
-            margin-bottom: 30px;
-            color: #2f3542;
-        }
+  .patente-dica strong {
+    color: var(--neon-roxo);
+  }
 
-        .form-group {
-            margin-bottom: 20px;
-        }
+  /* ===== Dicas gerais ===== */
+  .dicas-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
 
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #2f3542;
-        }
+  .dica-card {
+    background: var(--fundo-card);
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    padding: 26px 22px;
+    text-align: center;
+  }
 
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #dcdde1;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-family: inherit;
-        }
+  .dica-card .icone {
+    font-size: 2rem;
+    margin-bottom: 14px;
+    display: block;
+  }
 
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #ff4757;
-        }
+  .dica-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    color: var(--neon-roxo);
+  }
 
-        .btn-send {
-            background: #ff4757;
-            color: white;
-            padding: 12px 40px;
-            border: none;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            width: 100%;
-            transition: background 0.3s;
-        }
+  .dica-card p {
+    font-size: 0.95rem;
+    color: var(--texto-fraco);
+  }
 
-        .btn-send:hover {
-            background: #ff6b81;
-        }
+  /* ===== Peça Ajuda ===== */
+  .ajuda-card {
+    background: var(--fundo-card);
+    border: 1px solid var(--borda);
+    border-radius: 22px;
+    padding: 32px 24px;
+    box-shadow: 0 0 30px rgba(255, 145, 77, 0.1);
+  }
 
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 30px 20px;
-            color: white;
-            opacity: 0.9;
-        }
+  .ajuda-card h2 {
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 24px;
+    color: var(--neon-laranja);
+  }
 
-        footer p {
-            margin-bottom: 5px;
-        }
+  .form-group {
+    margin-bottom: 18px;
+  }
 
-        /* Mobile */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.2rem;
-            }
+  .form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--texto-fraco);
+  }
 
-            nav ul {
-                display: none;
-            }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: #0d0d15;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: var(--texto);
+    font-size: 1rem;
+    font-family: inherit;
+  }
 
-            .sobre-content {
-                grid-template-columns: 1fr;
-            }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--neon-roxo);
+    box-shadow: 0 0 0 3px rgba(187, 134, 252, 0.2);
+  }
 
-            .avatar-placeholder {
-                width: 250px;
-                height: 250px;
-                font-size: 2.5rem;
-            }
-        }
-    </style>
+  .form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  .btn-enviar {
+    width: 100%;
+    background: linear-gradient(135deg, var(--neon-roxo), var(--neon-laranja));
+    color: #000;
+    border: none;
+    padding: 14px;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(187, 134, 252, 0.4);
+    transition: transform 0.2s;
+  }
+
+  .btn-enviar:active {
+    transform: scale(0.97);
+  }
+
+  .aviso-ajuda {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: var(--texto-fraco);
+    text-align: center;
+    border-top: 1px solid var(--borda);
+    padding-top: 16px;
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    padding: 40px 16px 60px;
+    text-align: center;
+    border-top: 1px solid var(--borda);
+  }
+
+  footer p {
+    color: var(--texto-fraco);
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+  }
+
+  footer .alerta {
+    color: #ef4444;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-top: 12px;
+  }
+
+  /* ===== Desktop ===== */
+  @media (min-width: 640px) {
+    .hero h1 {
+      font-size: 2.6rem;
+    }
+    .patentes-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .dicas-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .ajuda-card {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .nav-links {
+      display: flex;
+      position: static;
+      flex-direction: row;
+      background: none;
+      border: none;
+      padding: 0;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    .hero {
+      padding: 110px 20px 80px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+    }
+
+    section {
+      padding: 90px 20px;
+    }
+
+    .patentes-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .dicas-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .titulo-secao {
+      font-size: 2rem;
+    }
+  }
+</style>
 </head>
 <body>
 
 <header>
-    <div class="nav-container">
-        <a href="#" class="logo">🎮 <span>Chaiane</span> Gamer</a>
-        <nav>
-            <ul>
-                <li><a href="#inicio">Início</a></li>
-                <li><a href="#dicas">Dicas de Patente</a></li>
-                <li><a href="#sobre">Sobre</a></li>
-                <li><a href="#contato">Contato</a></li>
-            </ul>
-        </nav>
-        <a href="#contato" class="btn-contact">Fale comigo</a>
+  <nav>
+    <a href="#" class="logo">🎮Chaiane<span>Gamer</span></a>
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#inicio" class="ativo">Início</a>
+      <a href="#sobre">Sobre a Hero</a>
+      <a href="#patentes">Patentes</a>
+      <a href="#dicas">Dicas Gerais</a>
+      <a href="#ajuda">Peça Ajuda</a>
     </div>
+  </nav>
 </header>
 
-<section class="hero" id="inicio">
-    <h1>Suba de patente no Free Fire com a <br><span>Chaiane Gamer</span></h1>
-    <p>Dicas, estratégias e guias para você evoluir no battle royale mais jogado do Brasil. Sem cheats, sem hacks, apenas jogo limpo e muita prática.</p>
-    <a href="#dicas" class="hero-btn">Ver Dicas</a>
+<!-- Início / Hero -->
+<section id="inicio" class="hero">
+  <div class="container">
+    <h1>Oi, eu sou a <span class="destaque">Chaiane</span>.<br>Sua <span class="destaque-laranja">ajudante</span> para subir de patente no Free Fire.</h1>
+    <p>Sem cheat, sem hack, sem promessa milagrosa. Aqui você recebe dicas reais de jogadora para jogadora e evolui com prática e estratégia.</p>
+    <a href="#ajuda" class="btn-hero">Quero subir de patente</a>
+  </div>
 </section>
 
-<section class="section bg-light" id="dicas">
-    <div class="container">
-        <h2 class="section-title"><span>Dicas</span> para subir de patente</h2>
-        <div class="cards-grid">
-            <div class="card">
-                <span class="card-icon">🎯</span>
-                <h3>Sensibilidade da mira</span></h3>
-                <p>Ajuste a sensibilidade que combina com seu dedo. Teste no modo treino até encontrar o equilíbrio entre mira rápida e precisão nos tiros.</p>
-            </div>
-            <div class="card">
-                <span class="card-icon">🗺️</span>
-                <h3>Conheça o mapa</span></h3>
-                <p>Saiba onde dropar, rotas seguras e zonas de círculo. Conhecer o terreno ajuda a decidir quando rotacionar e quando ficar parado.</p>
-            </div>
-            <div class="card">
-                <span class="card-icon">🔫</span>
-                <h3>Escolha boas armas</span></h3>
-                <p>Use armas com bom dano e controle de recuo. Mantenha sempre munição suficiente e troque de arma rapidamente em combate próximo.</p>
-            </div>
-            <div class="card">
-                <span class="card-icon">🎧</span>
-                <h3>Use fone de ouvido</span></h3>
-                <p>Ouvi passos, tiros e veículos dá vantagem enorme. Posicione o inimigo pelo som antes mesmo de vê-lo na tela.</p>
-            </div>
-            <div class="card">
-                <span class="card-icon">👥</span>
-                <h3>Jogue em squad</span></h3>
-                <p>Comunique-se com o time. Sinalize inimigos, compartilhe loot e dê cobertura uns aos outros. Time organizado sobe mais rápido.</p>
-            </div>
-            <div class="card">
-                <span class="card-icon">⏱️</span>
-                <h3>Pratique todos os dias</span></h3>
-                <p>Não existe atalho mágico. Jogue com consistência, revise seus erros e melhore aos poucos. A prática constante é o segredo da patente alta.</p>
-            </div>
-        </div>
+<!-- Sobre a Hero -->
+<section id="sobre">
+  <div class="container">
+    <h2 class="titulo-secao">Sobre a <span>Hero Chaiane</span></h2>
+    <div class="sobre-card">
+      <h2>Quem é a Chaiane?</h2>
+      <p>Sou jogadora de Free Fire e criei este site para ajudar quem quer subir de patente jogando limpo e se divertindo.</p>
+      <p>Não sou funcionária da Garena e não tenho acesso a contas de ninguém. Sou apenas uma <span class="destaque">gamer</span> que quer ver você evoluir.</p>
+      <h2>Como ela ajuda?</h2>
+      <p>Neste site você encontra: dicas por patente (do Bronze ao Desafiante), estratégias gerais de rotação e zona, e um canal direto pelo WhatsApp para tirar suas dúvidas.</p>
+      <p><strong>Lembre-se:</strong> não peça senha, não compartilhe login e não aceite "boost" de conta. Isso pode banir seu perfil para sempre.</p>
     </div>
+  </div>
 </section>
 
-<section class="section" id="sobre">
-    <div class="container">
-        <div class="sobre-content">
-            <div class="sobre-text">
-                <h2>Sobre a <span>Chaiane Gamer</span></h2>
-                <p>Olá! Sou a Chaiane, jogadora de Free Fire e criadora de conteúdo focada em ajudar quem quer evoluir no jogo sem usar cheats, hacks ou serviços de boost que podem banir sua conta.</p>
-                <p>Aqui você encontra guias feitos por jogadora para jogadora, sempre com foco em diversão, fair play e evolução real no jogo.</p>
-                <p><strong>Lembre-se:</strong> conta própria é sempre a melhor conta. Não compartilhe login e senha com ninguém.</p>
-            </div>
-            <div class="sobre-img">
-                <div class="avatar-placeholder">CG</div>
-            </div>
+<!-- Patentes -->
+<section id="patentes">
+  <div class="container">
+    <h2 class="titulo-secao">Patentes e <span>dicas por etapa</span></h2>
+    <div class="patentes-grid">
+      <div class="patente-card">
+        <div class="patente-header">
+          <span class="patente-nome">Bronze <span class="coroa">🥉</span></span>
         </div>
-
-        <div class="disclaimer">
-            <strong>Aviso importante:</strong> Este site é um projeto fã e não é oficial da Garena nem da Free Fire. Todas as marcas pertencem aos seus respectivos donos. Não promovemos cheats, hacks, modificações de terceiros ou serviços de boost (compartilhamento de conta), pois essas práticas violam os Termos de Serviço e podem resultar em banimento permanente da conta.
+        <div class="patente-dica"><strong>Foco:</strong> aprenda a mirar e conheça as armas básicas. Sobreviva mais tempo no match.</div>
+      </div>
+      <div class="patente-card">
+        <div class="patente-header">
+          <span class="patente-nome">Prata <span class="coroa">🥈</span></span>
         </div>
+        <div class="patente-dica"><strong>Foco:</strong> comece a rotacionar cedo e use fones para ouvir passos e tiros.</div>
+      </div>
+      <div class="patente-card">
+        <div class="patente-header">
+          <span class="patente-nome">Ouro <span class="coroa">🥇</span></span>
+        </div>
+        <div class="patente-dica"><strong>Foco:</strong> melhore o posicionamento dentro da zona e escolha armas com bom controle de recuo.</div>
+      </div>
+      <div class="patente-card">
+        <div class="patente-header">
+          <span class="patente-nome">Platina</span>
+        </div>
+        <div class="patente-dica"><strong>Foco:</strong> jogue em squad, se comunique bem e não entre em lutas desnecessárias.</div>
+      </div>
+      <div class="patente-card destaque">
+        <div class="patente-header">
+          <span class="patente-nome">Diamante</span>
+        </div>
+        <div class="patente-dica"><strong>Foco:</strong> domine o uso de granadas, fumaça e habilidades dos personagens no momento certo.</div>
+      </div>
+      <div class="patente-card">
+        <div class="patente-header">
+          <span class="patente-nome">Heroico</span>
+        </div>
+        <div class="patente-dica"><strong>Foco:</strong> revise suas partidas, analise erros e mantenha a calma em situações de 1x3 ou 1x4.</div>
+      </div>
+      <div class="patente-card">
+        <div class="patente-header">
+          <span class="patente-nome">Mestre</span>
+        </div>
+        <div class="patente-dica"><strong>Foco:</strong> consistência é tudo. Jogue com time fixo e estude o meta atual de armas e personagens.</div>
+      </div>
+      <div class="patente-card destaque">
+        <div class="patente-header">
+          <span class="patente-nome">Desafiante <span class="coroa">👑</span></span>
+        </div>
+        <div class="patente-dica"><strong>Foco:</strong> seja exemplo de fair play, treine rotina diária e ajude jogadores de patentes mais baixas.</div>
+      </div>
     </div>
+  </div>
 </section>
 
-<section class="section bg-light" id="contato">
-    <div class="container">
-        <div class="contato">
-            <h2>Fale com a <span>Chaiane Gamer</span></h2>
-            <form id="form-contato">
-                <div class="form-group">
-                    <label for="nome">Seu nome</label>
-                    <input type="text" id="nome" placeholder="Digite seu nome" required>
-                </div>
-                <div class="form-group">
-                    <label for="email">Seu e-mail</label>
-                    <input type="email" id="email" placeholder="seu@email.com" required>
-                </div>
-                <div class="form-group">
-                    <label for="mensagem">Sua mensagem</label>
-                    <textarea id="mensagem" rows="5" placeholder="O que você quer saber sobre Free Fire?" required></textarea>
-                </div>
-                <button type="submit" class="btn-send">Enviar mensagem</button>
-            </form>
-            <p style="margin-top: 15px; font-size: 0.9rem; color: #718096;">Respondo em até 2 dias úteis. Boas partidas!</p>
-        </div>
+<!-- Dicas Gerais -->
+<section id="dicas" style="background:#111119;">
+  <div class="container">
+    <h2 class="titulo-secao">Dicas <span>gerais para subir</span></h2>
+    <div class="dicas-grid">
+      <div class="dica-card">
+        <span class="icone">📍</span>
+        <h3>Onde cair</h3>
+        <p>Escolha locais com loot suficiente, mas sem tanta multidão, especialmente se você está começando.</p>
+      </div>
+      <div class="dica-card">
+        <span class="icone">🔄</span>
+        <h3>Rotação</h3>
+        <p>Não deixe para rotacionar na última hora. Use veículos com cautela e prefira cobertura natural.</p>
+      </div>
+      <div class="dica-card">
+        <span class="icone">🌪️</span>
+        <h3>Zona segura</h3>
+        <p>Sempre fique dentro da zona. Se estiver fora, use escudos de gelo ou gloo walls para se proteger ao voltar.</p>
+      </div>
+      <div class="dica-card">
+        <span class="icone">🔫</span>
+        <h3>Armas</h3>
+        <p>Use armas que você consegue controlar. Munição é ouro: não desperdice tiros em quem está longe demais.</p>
+      </div>
+      <div class="dica-card">
+        <span class="icone">👤</span>
+        <h3>Personagens</h3>
+        <p>Escolha habilidades que combinem com seu estilo: agressivo, suporte ou sobrevivência.</p>
+      </div>
+      <div class="dica-card">
+        <span class="icone">⚙️</span>
+        <h3>Sensibilidade</h3>
+        <p>Ajude até achar o ponto entre mira rápida e precisão. Teste no Campo de Treino antes de entrar no ranque.</p>
+      </div>
+      <div class="dica-card">
+        <span class="icone">👥</span>
+        <h3>Equipe</h3>
+        <p>Marque inimigos, avise sobre loot e dê cobertura. Time que se comunica sobe mais rápido.</p>
+      </div>
     </div>
+  </div>
 </section>
 
+<!-- Peça Ajuda -->
+<section id="ajuda">
+  <div class="container">
+    <h2 class="titulo-secao">Peça <span>Ajuda à Chaiane</span></h2>
+    <div class="ajuda-card">
+      <h2>Mande sua dúvida no WhatsApp</h2>
+      <form id="formAjuda" novalidate>
+        <div class="form-group">
+          <label for="nick">Seu nick no Free Fire</label>
+          <input type="text" id="nick" placeholder="Ex: ChaianeGamer123" maxlength="30" required>
+        </div>
+        <div class="form-group">
+          <label for="patenteAtual">Patente atual</label>
+          <select id="patenteAtual" required>
+            <option value="">Escolha...</option>
+            <option>Bronze</option>
+            <option>Prata</option>
+            <option>Ouro</option>
+            <option>Platina</option>
+            <option>Diamante</option>
+            <option>Heroico</option>
+            <option>Mestre</option>
+            <option>Desafiante</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="patenteDesejada">Patente desejada</label>
+          <select id="patenteDesejada" required>
+            <option value="">Escolha...</option>
+            <option>Prata</option>
+            <option>Ouro</option>
+            <option>Platina</option>
+            <option>Diamante</option>
+            <option>Heroico</option>
+            <option>Mestre</option>
+            <option>Desafiante</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="duvida">Sua dúvida ou dificuldade</label>
+          <textarea id="duvida" placeholder="Ex: como melhorar minha mira com Famas?" required></textarea>
+        </div>
+        <button type="submit" class="btn-enviar" id="btnEnviar">Enviar pelo WhatsApp</button>
+      </form>
+      <p class="aviso-ajuda">Ao clicar, você será direcionado ao WhatsApp com a mensagem pronta. Não envie senha nem dados da conta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
 <footer>
-    <p>&copy; 2026 Chaiane Gamer - Site fã não oficial de Free Fire</p>
-    <p>Free Fire é uma marca da Garena. Este site não possui vínculo com a Garena.</p>
+  <div class="container">
+    <p>© 2026 Chaiane Gamer — Site feito por fãs para fãs de Free Fire.</p>
+    <p>Este site não é oficial e não tem ligação com a Garena ou com o Free Fire.</p>
+    <p class="alerta">Não prometemos patente garantida. Não peça senha, não compartilhe login e não use cheats ou hacks.</p>
+  </div>
 </footer>
 
 <script>
-    // Smooth scroll para links internos
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth' });
-            }
-        });
-    });
+  // ===== Menu mobile =====
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
 
-    // Contato simples (apenas alerta, sem backend)
-    document.getElementById('form-contato').addEventListener('submit', function(e) {
-        e.preventDefault();
-        alert('Mensagem enviada com sucesso! (Este é um template estático. Para receber e-mails de verdade, conecte um formulário backend como Formspree ou EmailJS.)');
-        this.reset();
+  menuBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+
+  // Fecha o menu ao clicar em um link (mobile)
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
     });
+  });
+
+  // ===== Formulário -> WhatsApp =====
+  // VARIÁVEL FÁCIL DE TROCAR: código do país + DDD + número, SEM símbolos (ex: 5511999999999)
+  const WHATSAPP_NUMBER = "5511999999999";
+
+  const form = document.getElementById('formAjuda');
+  const btnEnviar = document.getElementById('btnEnviar');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const nick = document.getElementById('nick').value.trim();
+    const patenteAtual = document.getElementById('patenteAtual').value;
+    const patenteDesejada = document.getElementById('patenteDesejada').value;
+    const duvida = document.getElementById('duvida').value.trim();
+
+    const mensagem = encodeURIComponent(
+      `Olá, Chaiane Gamer! Sou o nick *${nick}* no Free Fire.\n` +
+      `Minha patente atual é ${patenteAtual} e quero chegar em ${patenteDesejada}.\n` +
+      `Minha dúvida é: ${duvida}`
+    );
+
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${mensagem}`;
+
+    // Feedback visual simples
+    const textoOriginal = btnEnviar.textContent;
+    btnEnviar.textContent = "Abrindo WhatsApp...";
+    btnEnviar.disabled = true;
+
+    setTimeout(() => {
+      btnEnviar.textContent = textoOriginal;
+      btnEnviar.disabled = false;
+    }, 1200);
+
+    // Abre o WhatsApp (mesma aba em mobile, nova aba em desktop)
+    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+      window.location.href = url;
+    } else {
+      window.open(url, '_blank');
+    }
+  });
 </script>
 
 </body>
